@@ -28,6 +28,9 @@ import '../screens/favorites_screen.dart';
 import '../view_models/favorites_view_model.dart';
 import '../screens/movie_search_screen.dart';
 import '../view_models/paged_movies_view_model.dart';
+import '../data/services/app_info_service.dart';
+import '../screens/about_screen.dart';
+import '../view_models/about_view_model.dart';
 
 // 인증 상태에 따라 갈 수 있는 화면 정하기 (비동기 작업 X, 상태만 보고 판단)
 String? authRedirect(AuthStatus status, String location) {
@@ -98,6 +101,14 @@ class AppRouter {
               path: '/my',
               builder: (context, state) => const ProfileScreen(),
               routes: [
+                GoRoute(
+                  path: 'about',
+                  parentNavigatorKey: rootNavigatorKey, // 하단 탭 없이 전체 화면
+                  builder: (context, state) => ChangeNotifierProvider<AboutViewModel>(
+                    create: (_) => AboutViewModel(AppInfoService())..load(),
+                    child: const AboutScreen(),
+                  ),
+                ),
                 GoRoute(
                   path: 'profile/edit',
                   parentNavigatorKey: rootNavigatorKey, // 하단 탭 없이 전체 화면

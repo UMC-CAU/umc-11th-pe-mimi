@@ -49,3 +49,6 @@ app.*.map.json
 
 # TMDB 환경변수
 .env
+
+android/build/
+.vscode/
