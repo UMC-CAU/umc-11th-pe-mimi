@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-
+import '../theme/app_colors.dart';
+import 'about_screen.dart';
 import '../models/profile_stat.dart';
 import '../view_models/auth_view_model.dart';
 import '../widgets/favorite_genres.dart';
@@ -31,6 +32,12 @@ class ProfileScreen extends StatelessWidget {
         centerTitle: true,
         title: const Text('내 프로필'),
         actions: [
+          IconButton(
+            tooltip: '앱 정보',
+            color: AppColors.violet,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),          
           IconButton(
             tooltip: '로그아웃',
             icon: const Icon(Icons.logout),
